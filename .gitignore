@@ -1,0 +1,22 @@
+# =========================
+# Backend
+# =========================
+
+venv/
+.env
+uploads/
+vector_store/
+
+__pycache__/
+*.py[cod]
+
+*.db
+.pytest_cache/
+.mypy_cache/
+
+
+# =========================
+# Docker
+# =========================
+
+postgres_data/
