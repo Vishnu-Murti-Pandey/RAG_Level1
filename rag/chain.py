@@ -1,27 +1,30 @@
-# This is RAG chain.
-
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
 from rag.retriever import get_retriever
 
-from core.config import OPENAI_API_KEY
+from core.config import (
+    OPENAI_API_KEY,
+    MODEL_NAME
+)
 
 
 def get_llm():
+
     return ChatOpenAI(
-        model="gpt-4.1-mini",
+        model=MODEL_NAME,
         api_key=OPENAI_API_KEY,
         temperature=0
     )
 
+
 prompt = ChatPromptTemplate.from_template(
-    """
+"""
 You are a helpful assistant.
 
 Answer only from the supplied context.
 
-If answer is not present,
+If the answer is not found,
 say "I could not find that in the document."
 
 Context:
@@ -34,8 +37,6 @@ Question:
 
 
 def ask_question(question: str):
-    
-    llm = get_llm()
 
     retriever = get_retriever()
 
@@ -46,7 +47,7 @@ def ask_question(question: str):
         for doc in docs
     )
 
-    response = llm.invoke(
+    response = get_llm().invoke(
         prompt.format(
             context=context,
             question=question
@@ -57,12 +58,17 @@ def ask_question(question: str):
         "answer": response.content,
         "sources": [
             {
-                "page": doc.metadata.get("page")
+                "file": doc.metadata["source"],
+                "page": doc.metadata["page"]
             }
             for doc in docs
         ],
         "retrieved_chunks": [
-            doc.page_content[:300]
+            {
+                "file": doc.metadata["source"],
+                "page": doc.metadata["page"],
+                "content": doc.page_content[:300]
+            }
             for doc in docs
         ]
     }
