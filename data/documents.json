@@ -1,0 +1,34 @@
+[
+    {
+        "id": "f1f7b317-44b3-4b3e-ade5-ef3280526b6e",
+        "name": "elephant.pdf",
+        "pages": 52,
+        "chunks": 84,
+        "size": 34535905,
+        "uploaded_at": "2026-07-04T14:40:57.067151+00:00"
+    },
+    {
+        "id": "40ee0934-daa7-4f34-9fd7-0566711fe487",
+        "name": "tiger.pdf",
+        "pages": 8,
+        "chunks": 12,
+        "size": 626318,
+        "uploaded_at": "2026-07-04T14:42:27.074063+00:00"
+    },
+    {
+        "id": "4737b5d0-905b-4ca6-bb8a-f94155efef98",
+        "name": "lion.pdf",
+        "pages": 24,
+        "chunks": 30,
+        "size": 3288848,
+        "uploaded_at": "2026-07-04T14:43:38.967214+00:00"
+    },
+    {
+        "id": "2fb1506b-223f-4b3a-b881-cae430c5bcde",
+        "name": "leopard.pdf",
+        "pages": 114,
+        "chunks": 321,
+        "size": 19199736,
+        "uploaded_at": "2026-07-05T08:57:14.636484+00:00"
+    }
+]

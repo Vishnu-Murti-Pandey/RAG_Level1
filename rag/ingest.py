@@ -22,4 +22,8 @@ def ingest_pdf(file_path: str):
 
     chunks = splitter.split_documents(docs)
 
-    return chunks
+    return {
+        "documents": chunks,
+        "pages": len(docs),
+        "chunks": len(chunks)
+    }

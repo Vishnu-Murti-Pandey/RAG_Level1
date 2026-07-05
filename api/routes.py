@@ -12,11 +12,13 @@ from rag.chain import ask_question
 
 from storage.vector_store import VectorStore
 
+from services.document_service import DocumentService
 
 router = APIRouter()
 
 vector_store = VectorStore()    
 
+document_service = DocumentService()
 
 @router.post("/documents")
 async def upload_document(file: UploadFile = File(...)):
@@ -36,19 +38,29 @@ async def upload_document(file: UploadFile = File(...)):
             buffer
         )
 
-    chunks = ingest_pdf(path)
-    total = vector_store.add_documents(chunks)
+    results = ingest_pdf(path) 
+    vector_store.add_documents(results["documents"])
+    
+    document_service.register_document(
+        filename=file.filename, 
+        pages=results["pages"], 
+        chunks=results["chunks"], 
+        file_size=file.size
+    )
 
     return {
         "message": "Document uploaded successfully.",
-        "file": file.filename,
-        "chunks": total
+        "document": { 
+            "name": file.filename, 
+            "pages": results["pages"], 
+            "chunks": results["chunks"] 
+        }
     }
 
 
 @router.get("/documents")
 def list_documents():
-    documents = vector_store.list_documents()
+    documents = document_service.get_documents()
 
     return {
         "count": len(documents),
@@ -58,8 +70,15 @@ def list_documents():
 
 @router.delete("/documents")
 def clear_documents():
+
     vector_store.clear()
-    
+    document_service.clear()
+
+    if os.path.exists(UPLOAD_FOLDER):
+        shutil.rmtree(UPLOAD_FOLDER)
+
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
     return {
         "message": "Knowledge base cleared."
     }
